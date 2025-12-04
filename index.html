@@ -20,7 +20,6 @@
             overflow-x: hidden;
         }
 
-        /* Copos de nieve animados */
         .snowflakes {
             position: fixed;
             top: 0;
@@ -310,24 +309,6 @@
             gap: 10px;
         }
 
-        .reset-btn {
-            background: linear-gradient(145deg, #1a472a, #2d5a3f);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-        }
-
-        .reset-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(26, 71, 42, 0.4);
-        }
-
         .footer {
             text-align: center;
             margin-top: 30px;
@@ -351,7 +332,6 @@
     </style>
 </head>
 <body>
-    <!-- Copos de nieve -->
     <div class="snowflakes" id="snowflakes"></div>
 
     <div class="container">
@@ -397,8 +377,6 @@
                 <div id="secretFriend" class="secret-friend"></div>
                 <button id="hideBtn" class="hide-btn">🙈 Ocultar (¡No lo muestres!)</button>
             </div>
-
-            <button id="resetBtn" class="reset-btn" style="display: none;">🔄 Reiniciar Sorteo</button>
         </section>
 
         <section class="rules-section">
@@ -406,13 +384,12 @@
             <ol class="rules-list">
                 <li>Cada persona selecciona su nombre y descubre a quién le toca regalar</li>
                 <li>¡No reveles a nadie quién te tocó! Es secreto 🤫</li>
-                <li>El sorteo es único - una vez hecho, los resultados quedan guardados</li>
                 <li>Nadie puede sacarse a sí mismo</li>
                 <li>Prepara un regalo con cariño para tu amigo secreto 💝</li>
             </ol>
             <div class="warning">
                 <span>⚠️</span>
-                <span><strong>Importante:</strong> Una vez que todos hayan visto su resultado, no recargues la página o se perderá el sorteo. Si necesitas reiniciar, usa el botón correspondiente.</span>
+                <span><strong>Importante:</strong> Solo mira TU resultado. ¡No hagas trampa espiando los de otros!</span>
             </div>
         </section>
 
@@ -422,24 +399,27 @@
     </div>
 
     <script>
-        // Participantes
-        const participants = [
-            'Chiki', 'Lelita', 'Dinita', 'Gonzalo', 'Sonia', 'Ren', 'Dana',
-            'Henry', 'Seba', 'Dharla', 'Nicolees', 'Tío Froi', 'Tía Dina', 'Froi'
-        ];
+        // ========================================
+        // RESULTADOS FIJOS DEL SORTEO
+        // ========================================
+        const assignments = {
+            'Chiki': 'Seba',
+            'Lelita': 'Tía Dina',
+            'Dinita': 'Ren',
+            'Gonzalo': 'Dharla',
+            'Sonia': 'Froi',
+            'Ren': 'Chiki',
+            'Dana': 'Lelita',
+            'Henry': 'Gonzalo',
+            'Seba': 'Nicolees',
+            'Dharla': 'Dana',
+            'Nicolees': 'Sonia',
+            'Tío Froi': 'Henry',
+            'Tía Dina': 'Dinita',
+            'Froi': 'Tío Froi'
+        };
 
-        // Estado del sorteo
-        let assignments = {};
-        let revealed = {};
-
-        // Inicialización
-        function init() {
-            createSnowflakes();
-            loadState();
-            populateSelect();
-            setupEventListeners();
-            updateUI();
-        }
+        const participants = Object.keys(assignments);
 
         // Crear copos de nieve
         function createSnowflakes() {
@@ -458,61 +438,13 @@
             }
         }
 
-        // Cargar estado guardado
-        function loadState() {
-            const saved = sessionStorage.getItem('amigoSecreto2025');
-            if (saved) {
-                const data = JSON.parse(saved);
-                assignments = data.assignments || {};
-                revealed = data.revealed || {};
-            } else {
-                performDraw();
-            }
-        }
-
-        // Guardar estado
-        function saveState() {
-            sessionStorage.setItem('amigoSecreto2025', JSON.stringify({
-                assignments,
-                revealed
-            }));
-        }
-
-        // Realizar sorteo (algoritmo que garantiza que nadie se saque a sí mismo)
-        function performDraw() {
-            let shuffled;
-            let valid = false;
-            
-            while (!valid) {
-                shuffled = [...participants].sort(() => Math.random() - 0.5);
-                valid = true;
-                
-                for (let i = 0; i < participants.length; i++) {
-                    if (participants[i] === shuffled[i]) {
-                        valid = false;
-                        break;
-                    }
-                }
-            }
-            
-            assignments = {};
-            for (let i = 0; i < participants.length; i++) {
-                assignments[participants[i]] = shuffled[i];
-            }
-            
-            revealed = {};
-            saveState();
-        }
-
-        // Popular select con participantes
+        // Popular select
         function populateSelect() {
             const select = document.getElementById('participantSelect');
-            select.innerHTML = '<option value="">-- Elige tu nombre --</option>';
-            
             participants.forEach(p => {
                 const option = document.createElement('option');
                 option.value = p;
-                option.textContent = p + (revealed[p] ? ' ✓' : '');
+                option.textContent = p;
                 select.appendChild(option);
             });
         }
@@ -522,7 +454,6 @@
             const select = document.getElementById('participantSelect');
             const drawBtn = document.getElementById('drawBtn');
             const hideBtn = document.getElementById('hideBtn');
-            const resetBtn = document.getElementById('resetBtn');
 
             select.addEventListener('change', function() {
                 drawBtn.disabled = !this.value;
@@ -534,39 +465,20 @@
                 if (selected && assignments[selected]) {
                     document.getElementById('secretFriend').textContent = assignments[selected];
                     document.getElementById('resultBox').classList.add('show');
-                    revealed[selected] = true;
-                    saveState();
-                    populateSelect();
-                    select.value = selected;
-                    updateUI();
                 }
             });
 
             hideBtn.addEventListener('click', function() {
                 document.getElementById('resultBox').classList.remove('show');
+                document.getElementById('participantSelect').value = '';
+                document.getElementById('drawBtn').disabled = true;
             });
-
-            resetBtn.addEventListener('click', function() {
-                if (confirm('¿Estás seguro de reiniciar el sorteo? Se perderán todos los resultados actuales.')) {
-                    performDraw();
-                    populateSelect();
-                    document.getElementById('resultBox').classList.remove('show');
-                    document.getElementById('participantSelect').value = '';
-                    document.getElementById('drawBtn').disabled = true;
-                    updateUI();
-                    alert('¡Sorteo reiniciado! Todos pueden volver a descubrir su amigo secreto.');
-                }
-            });
-        }
-
-        // Actualizar UI
-        function updateUI() {
-            const allRevealed = participants.every(p => revealed[p]);
-            document.getElementById('resetBtn').style.display = allRevealed ? 'inline-block' : 'none';
         }
 
         // Iniciar
-        init();
+        createSnowflakes();
+        populateSelect();
+        setupEventListeners();
     </script>
 </body>
 </html>
