@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Amigo Secreto - Familia Chávez 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3f 50%, #8b0000 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Copos de nieve animados */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .tree-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #ffd700); }
+            to { filter: drop-shadow(0 0 20px #ff6b6b); }
+        }
+
+        .participants-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .participants-section h2 {
+            color: #1a472a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .participant-card {
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            border: 2px solid #1a472a;
+            border-radius: 12px;
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+            color: #1a472a;
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .participant-card::before {
+            content: '🎁';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+        .participant-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(26, 71, 42, 0.3);
+            border-color: #8b0000;
+        }
+
+        .draw-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .draw-section h2 {
+            color: #8b0000;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .select-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .select-wrapper label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .participant-select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            border: 2px solid #1a472a;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .participant-select:focus {
+            outline: none;
+            border-color: #8b0000;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+        }
+
+        .draw-btn {
+            background: linear-gradient(145deg, #8b0000, #a52a2a);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(139, 0, 0, 0.4);
+            margin-top: 10px;
+        }
+
+        .draw-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.5);
+        }
+
+        .draw-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 30px;
+            background: linear-gradient(145deg, #ffd700, #ffec8b);
+            border-radius: 15px;
+            display: none;
+            animation: reveal 0.5s ease-out;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-box h3 {
+            color: #1a472a;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .secret-friend {
+            font-size: 2rem;
+            color: #8b0000;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-emoji {
+            font-size: 3rem;
+            margin: 15px 0;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .hide-btn {
+            background: #1a472a;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .hide-btn:hover {
+            background: #2d5a3f;
+        }
+
+        .rules-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .rules-section h2 {
+            color: #1a472a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-list {
+            color: #333;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        .rules-list li {
+            margin-bottom: 8px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reset-btn {
+            background: linear-gradient(145deg, #1a472a, #2d5a3f);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 71, 42, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .participants-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .secret-friend {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Copos de nieve -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="tree-icon">🎄</div>
+            <h1>Amigo Secreto 2025</h1>
+            <p>✨ Familia Chávez - ¡Feliz Navidad! ✨</p>
+        </header>
+
+        <section class="participants-section">
+            <h2>👨‍👩‍👧‍👦 Participantes (14)</h2>
+            <div class="participants-grid">
+                <div class="participant-card">Chiki</div>
+                <div class="participant-card">Lelita</div>
+                <div class="participant-card">Dinita</div>
+                <div class="participant-card">Gonzalo</div>
+                <div class="participant-card">Sonia</div>
+                <div class="participant-card">Ren</div>
+                <div class="participant-card">Dana</div>
+                <div class="participant-card">Henry</div>
+                <div class="participant-card">Seba</div>
+                <div class="participant-card">Dharla</div>
+                <div class="participant-card">Nicolees</div>
+                <div class="participant-card">Tío Froi</div>
+                <div class="participant-card">Tía Dina</div>
+                <div class="participant-card">Froi</div>
+            </div>
+        </section>
+
+        <section class="draw-section">
+            <h2>🎲 ¡Descubre tu Amigo Secreto!</h2>
+            <div class="select-wrapper">
+                <label for="participantSelect">Selecciona tu nombre:</label>
+                <select id="participantSelect" class="participant-select">
+                    <option value="">-- Elige tu nombre --</option>
+                </select>
+            </div>
+            <button id="drawBtn" class="draw-btn" disabled>🎁 Revelar mi Amigo Secreto</button>
+            
+            <div id="resultBox" class="result-box">
+                <h3>¡Tu amigo secreto es!</h3>
+                <div class="result-emoji">🎁🎄🎅</div>
+                <div id="secretFriend" class="secret-friend"></div>
+                <button id="hideBtn" class="hide-btn">🙈 Ocultar (¡No lo muestres!)</button>
+            </div>
+
+            <button id="resetBtn" class="reset-btn" style="display: none;">🔄 Reiniciar Sorteo</button>
+        </section>
+
+        <section class="rules-section">
+            <h2>📋 Reglas del Juego</h2>
+            <ol class="rules-list">
+                <li>Cada persona selecciona su nombre y descubre a quién le toca regalar</li>
+                <li>¡No reveles a nadie quién te tocó! Es secreto 🤫</li>
+                <li>El sorteo es único - una vez hecho, los resultados quedan guardados</li>
+                <li>Nadie puede sacarse a sí mismo</li>
+                <li>Prepara un regalo con cariño para tu amigo secreto 💝</li>
+            </ol>
+            <div class="warning">
+                <span>⚠️</span>
+                <span><strong>Importante:</strong> Una vez que todos hayan visto su resultado, no recargues la página o se perderá el sorteo. Si necesitas reiniciar, usa el botón correspondiente.</span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Hecho con ❤️ para la Familia Chávez - Navidad 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Participantes
+        const participants = [
+            'Chiki', 'Lelita', 'Dinita', 'Gonzalo', 'Sonia', 'Ren', 'Dana',
+            'Henry', 'Seba', 'Dharla', 'Nicolees', 'Tío Froi', 'Tía Dina', 'Froi'
+        ];
+
+        // Estado del sorteo
+        let assignments = {};
+        let revealed = {};
+
+        // Inicialización
+        function init() {
+            createSnowflakes();
+            loadState();
+            populateSelect();
+            setupEventListeners();
+            updateUI();
+        }
+
+        // Crear copos de nieve
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✼', '✻'];
+            
+            for (let i = 0; i < 30; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snowflake.style.animationDelay = (Math.random() * 5) + 's';
+                snowflake.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+                container.appendChild(snowflake);
+            }
+        }
+
+        // Cargar estado guardado
+        function loadState() {
+            const saved = sessionStorage.getItem('amigoSecreto2025');
+            if (saved) {
+                const data = JSON.parse(saved);
+                assignments = data.assignments || {};
+                revealed = data.revealed || {};
+            } else {
+                performDraw();
+            }
+        }
+
+        // Guardar estado
+        function saveState() {
+            sessionStorage.setItem('amigoSecreto2025', JSON.stringify({
+                assignments,
+                revealed
+            }));
+        }
+
+        // Realizar sorteo (algoritmo que garantiza que nadie se saque a sí mismo)
+        function performDraw() {
+            let shuffled;
+            let valid = false;
+            
+            while (!valid) {
+                shuffled = [...participants].sort(() => Math.random() - 0.5);
+                valid = true;
+                
+                for (let i = 0; i < participants.length; i++) {
+                    if (participants[i] === shuffled[i]) {
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            
+            assignments = {};
+            for (let i = 0; i < participants.length; i++) {
+                assignments[participants[i]] = shuffled[i];
+            }
+            
+            revealed = {};
+            saveState();
+        }
+
+        // Popular select con participantes
+        function populateSelect() {
+            const select = document.getElementById('participantSelect');
+            select.innerHTML = '<option value="">-- Elige tu nombre --</option>';
+            
+            participants.forEach(p => {
+                const option = document.createElement('option');
+                option.value = p;
+                option.textContent = p + (revealed[p] ? ' ✓' : '');
+                select.appendChild(option);
+            });
+        }
+
+        // Configurar eventos
+        function setupEventListeners() {
+            const select = document.getElementById('participantSelect');
+            const drawBtn = document.getElementById('drawBtn');
+            const hideBtn = document.getElementById('hideBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            select.addEventListener('change', function() {
+                drawBtn.disabled = !this.value;
+                document.getElementById('resultBox').classList.remove('show');
+            });
+
+            drawBtn.addEventListener('click', function() {
+                const selected = select.value;
+                if (selected && assignments[selected]) {
+                    document.getElementById('secretFriend').textContent = assignments[selected];
+                    document.getElementById('resultBox').classList.add('show');
+                    revealed[selected] = true;
+                    saveState();
+                    populateSelect();
+                    select.value = selected;
+                    updateUI();
+                }
+            });
+
+            hideBtn.addEventListener('click', function() {
+                document.getElementById('resultBox').classList.remove('show');
+            });
+
+            resetBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de reiniciar el sorteo? Se perderán todos los resultados actuales.')) {
+                    performDraw();
+                    populateSelect();
+                    document.getElementById('resultBox').classList.remove('show');
+                    document.getElementById('participantSelect').value = '';
+                    document.getElementById('drawBtn').disabled = true;
+                    updateUI();
+                    alert('¡Sorteo reiniciado! Todos pueden volver a descubrir su amigo secreto.');
+                }
+            });
+        }
+
+        // Actualizar UI
+        function updateUI() {
+            const allRevealed = participants.every(p => revealed[p]);
+            document.getElementById('resetBtn').style.display = allRevealed ? 'inline-block' : 'none';
+        }
+
+        // Iniciar
+        init();
+    </script>
+</body>
+</html>
